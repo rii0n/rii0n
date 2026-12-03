@@ -1,119 +1,89 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leon Henry | IT Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+/* ============================
+   JAVASCRIPT ENHANCEMENTS
+============================ */
 
-<body>
+/* Typing Animation */
 
-    <header>
-        <nav>
-            <h2></h2>
-            <div>
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
-    </header>
+.hero h2 {
+    min-height: 2.8em;
+}
 
-    <section id="home" class="hero">
-        <p>HELLO, WORLD! I AM</p>
-        <h1>Leon</h1>
-        <h2>IT & Electro-Mechanical Technician</h2>
-        <p>Troubleshooting Technology. Solving Problems.
-           Building Reliable Systems.</p>
+.hero h2::after {
+    content: "|";
+    color: #38bdf8;
+    animation: blink 0.8s infinite;
+}
 
-        <a class="button" href="#projects">View Projects</a>
-        <a class="button" href="#contact">Contact Me</a>
-    </section>
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            I am a multidisciplinary technician with a
-            background in information technology,
-            electro-mechanical systems, automotive technology,
-            and technical troubleshooting.
+/* Scroll Reveal Animation */
 
-            My goal is to apply my technical knowledge,
-            problem-solving abilities, and hands-on experience
-            to support reliable technology systems.
-        </p>
-    </section>
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
 
-    <section id="skills">
-        <h2>Technical Skills</h2>
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        <div class="grid">
-            <div class="card">IT Support</div>
-            <div class="card">Computer Hardware</div>
-            <div class="card">Networking</div>
-            <div class="card">Windows & Linux</div>
-            <div class="card">Technical Troubleshooting</div>
-            <div class="card">Electro-Mechanical Systems</div>
-            <div class="card">HTML & CSS</div>
-            <div class="card">Git & GitHub</div>
-        </div>
-    </section>
+/* Active Navigation */
 
-    <section id="projects">
-        <h2>IT Portfolio Projects</h2>
-        <p>Planned projects and learning objectives.</p>
+nav a.active {
+    color: #38bdf8;
+    border-bottom: 2px solid #38bdf8;
+    padding-bottom: 5px;
+}
 
-        <div class="grid">
+/* Back-to-Top Button */
 
-            <article class="card">
-                <h3>IT Home Lab</h3>
-                <p>Virtual machines, operating systems,
-                   and system administration.</p>
-            </article>
+#backToTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    background: #38bdf8;
+    color: #080f1e;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px #38bdf855;
+}
 
-            <article class="card">
-                <h3>Network Configuration</h3>
-                <p>IP addressing, network connectivity,
-                   and troubleshooting.</p>
-            </article>
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+}
 
-            <article class="card">
-                <h3>Computer Repair</h3>
-                <p>Hardware diagnostics, component
-                   replacement, and system maintenance.</p>
-            </article>
+#backToTop:hover {
+    background: white;
+    transform: translateY(-5px);
+}
 
-            <article class="card">
-                <h3>Active Directory Lab</h3>
-                <p>User accounts, permissions,
-                   and Group Policy configuration.</p>
-            </article>
+/* Accessibility */
 
-        </div>
-    </section>
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto;
+        animation: none !important;
+        transition: none !important;
+    }
 
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p>Let's connect professionally.</p>
-
-        <a class="button"
-           href="mailto:YOUR-EMAIL@example.com">Email</a>
-
-        <a class="button"
-           href="https://github.com/YOUR-USERNAME">GitHub</a>
-
-        <a class="button"
-           href="https://linkedin.com/in/YOUR-PROFILE">LinkedIn</a>
-    </section>
-
-    <footer>
-        <p>© 2026 Leon | IT Portfolio</p>
-        <p>Built with HTML, CSS and GitHub Pages.</p>
-    </footer>
-
-</body>
-</html>
+    .hero h2::after {
+        display: none;
+    }
+}
